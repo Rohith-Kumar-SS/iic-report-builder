@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #171a3d;
+  --color-ink-2: #4a4e74;
+  --color-ink-3: #7c80a3;
+  --color-indigo: #2b3192;
+  --color-indigo-deep: #1f2370;
+  --color-indigo-soft: #e6e7f6;
+  --color-saffron: #f5a524;
+  --color-saffron-soft: #fff1d6;
+  --color-crimson: #a4123f;
+  --color-crimson-soft: #fbe6ec;
+  --color-desk: #eceef6;
+  --color-desk-2: #e2e5f1;
+  --color-line: #d9dcea;
+  --color-line-2: #c6cade;
+  --color-sheet-grey: #e7e6e6;
+  --color-ok: #1f8a5b;
+  --color-ok-soft: #e1f3ea;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-paper: 'Carlito', Calibri, 'Segoe UI', sans-serif;
+
+  --shadow-sheet: 0 1px 2px rgb(23 26 61 / 0.06), 0 12px 32px -8px rgb(23 26 61 / 0.18);
+  --shadow-pop: 0 10px 40px -10px rgb(23 26 61 / 0.35), 0 2px 6px rgb(23 26 61 / 0.08);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-desk);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-saffron-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-saffron);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* In the components layer so Tailwind utilities (pl-9, bg-…) can still adjust them */
+@layer components {
+/* Dot grid of the editor desk */
+.desk-grid {
+  background-color: var(--color-desk);
+  background-image: radial-gradient(rgb(43 49 146 / 0.13) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Text inputs share one look */
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.925rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field::placeholder {
+  color: var(--color-ink-3);
+}
+.field:hover {
+  border-color: var(--color-line-2);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-indigo);
+  box-shadow: 0 0 0 3px rgb(43 49 146 / 0.14);
+}
+.field[aria-invalid='true'] {
+  border-color: var(--color-crimson);
+}
+textarea.field {
+  resize: none;
+  overflow: hidden;
+}
+}
+
+/* ---------- the report sheet (preview) ---------- */
+.sheet {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.5in 0.625in 0.55in;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-paper);
+  font-size: 11pt;
+  line-height: 1.12;
+  box-shadow: var(--shadow-sheet);
+}
+.sheet.a4 {
+  width: 210mm;
+  min-height: 297mm;
+}
+.sheet h1 {
+  font-size: 15pt;
+  font-weight: 700;
+  text-align: center;
+  margin: 10pt 0 12pt;
+}
+.sheet h2 {
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 10pt 0 5pt;
+}
+.sheet h3 {
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin: 6pt 0 4pt;
+}
+.sheet h3.lg {
+  font-size: 13pt;
+}
+.sheet p {
+  margin: 0 0 6pt;
+}
+.sheet .j {
+  text-align: justify;
+}
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 2pt 0 8pt;
+  font-size: 10pt;
+}
+.sheet td,
+.sheet th {
+  border: 0.75pt solid #000;
+  padding: 4pt 5pt;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.sheet th {
+  font-weight: 700;
+}
+.sheet .shade-label {
+  background: #e7e6e6;
+}
+.sheet .shade-head {
+  background: #bfbfbf;
+}
+.sheet td.big {
+  font-size: 14pt;
+  padding: 8pt 5pt;
+}
+.sheet ul {
+  list-style: disc;
+  margin: 2pt 0 8pt;
+  padding-left: 28pt;
+}
+.sheet ul > li {
+  margin: 0 0 4pt;
+  padding-left: 2pt;
+}
+.sheet ol {
+  list-style: decimal;
+  padding-left: 18pt;
+  margin: 2pt 0 2pt;
+}
+.sheet a {
+  color: #0563c1;
+  text-decoration: underline;
+}
+.sheet sup {
+  font-size: 7pt;
+  vertical-align: 4pt;
+  line-height: 0;
+}
+.sheet .page-break {
+  position: relative;
+  height: 0;
+  margin: 22pt -0.625in 18pt;
+  border-top: 1.5px dashed var(--color-line-2);
+}
+.sheet .page-break::after {
+  content: 'new page';
+  position: absolute;
+  right: 0.625in;
+  top: -9px;
+  background: #fff;
+  padding: 0 6px;
+  font: 600 9px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+.sheet .ph {
+  border: 1.5px dashed #c9cce0;
+  border-radius: 6px;
+  color: #8a8eb0;
+  font-family: var(--font-sans);
+  font-size: 9.5pt;
+  padding: 8pt 10pt;
+  margin: 2pt 0 8pt;
+  background: repeating-linear-gradient(-45deg, #fafbff, #fafbff 6px, #f4f5fb 6px, #f4f5fb 12px);
+}
+.sheet [data-section] {
+  border-radius: 4px;
+  transition: background-color 0.35s, box-shadow 0.35s;
+  cursor: pointer;
+}
+.sheet [data-section]:hover {
+  box-shadow: 0 0 0 4px rgb(43 49 146 / 0.06);
+  background-color: rgb(43 49 146 / 0.03);
+}
+.sheet [data-active='true'] {
+  box-shadow: 0 0 0 4px rgb(245 165 36 / 0.22);
+  background-color: rgb(245 165 36 / 0.07);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-root,
+  .print-root * {
+    visibility: visible;
+  }
+  .print-root {
+    position: absolute;
+    inset: 0;
+  }
+  .sheet {
+    box-shadow: none;
+    padding: 0;
+    width: auto;
+    min-height: 0;
+  }
+  .sheet .ph,
+  .sheet .page-break::after {
+    display: none;
+  }
+  .sheet .page-break {
+    border: 0;
+    margin: 0;
+    break-after: page;
+  }
+  .sheet [data-section] {
+    box-shadow: none !important;
+    background: none !important;
+  }
+  @page {
+    margin: 0.5in 0.625in 0.55in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
